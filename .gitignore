@@ -1,0 +1,60 @@
+# Environment variables (contains API keys - NEVER commit)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Data directories (can be regenerated - too large for git)
+data/
+data/raw/
+data/processed/
+
+# Temporary output files
+outputs/_charts/
+
+# Keep final deliverables (explicitly track these)
+!outputs/predictions_n_plus_1.csv
+!outputs/oos_evaluation.json
+!outputs/run_manifest.json
+!outputs/sentiment_report.pdf
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json

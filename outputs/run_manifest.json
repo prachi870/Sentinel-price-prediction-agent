@@ -1,0 +1,21 @@
+{
+  "lookback_days": 10,
+  "total_tickers": 10,
+  "total_bars": 220,
+  "social_posts": 0,
+  "apify_actors_used": [
+    "apify/google-search-scraper",
+    "apify/web-scraper",
+    "apify/google-search-scraper",
+    "apify/web-scraper"
+  ],
+  "mock_mode": false,
+  "oos_metrics": {
+    "baseline_mae": 0.026507724368158694,
+    "baseline_rmse": 0.03483130873351385,
+    "baseline_dir_acc": 0.44571428571428573,
+    "sentiment_mae": 0.030129849702819237,
+    "sentiment_rmse": 0.03805269376406789,
+    "sentiment_dir_acc": 0.49714285714285716
+  }
+}

@@ -1,0 +1,95 @@
+# HengSeng & KRX Sentiment Price Prediction Agent Config
+
+lookback_days: 10        # Last 10 days for social/news/predictions
+price_warmup_days: 20    # Additional history for indicators/support/resistance
+
+# Mock mode for offline testing (set to true to skip real API calls)
+mock_mode: false  # PRODUCTION MODE with graceful degradation
+
+# Hong Kong Exchange (HK)
+exchanges:
+  HK:
+    tickers:
+      - ticker: "0700.HK"
+        name: "Tencent Holdings"
+        cashtag: "$TCEHY"
+        keywords: ["Tencent", "WeChat", "gaming"]
+      
+      - ticker: "9988.HK"
+        name: "Alibaba Group"
+        cashtag: "$BABA"
+        keywords: ["Alibaba", "e-commerce", "cloud"]
+      
+      - ticker: "1299.HK"
+        name: "AIA Group"
+        cashtag: "$AIA"
+        keywords: ["AIA", "insurance", "Hong Kong"]
+      
+      - ticker: "0005.HK"
+        name: "HSBC Holdings"
+        cashtag: "$HSBC"
+        keywords: ["HSBC", "bank", "Hong Kong"]
+      
+      - ticker: "3690.HK"
+        name: "Meituan"
+        cashtag: "$MEIT"
+        keywords: ["Meituan", "food delivery", "Hong Kong"]
+    
+    # Apify actors (will gracefully skip if not found - Exa news will still work)
+    apify_actors:
+      - actor_id: "apify/web-scraper"
+        source_name: "WebScraper"
+        max_items: 20
+      
+      - actor_id: "apify/google-search-scraper"
+        source_name: "GoogleSearch"
+        max_items: 20
+
+  KR:
+    tickers:
+      - ticker: "005930.KS"
+        name: "Samsung Electronics"
+        cashtag: "$SSNLF"
+        keywords: ["Samsung", "electronics", "semiconductor"]
+      
+      - ticker: "000660.KS"
+        name: "SK Hynix"
+        cashtag: "$HXSCL"
+        keywords: ["SK Hynix", "memory", "chips"]
+      
+      - ticker: "035420.KS"
+        name: "NAVER Corporation"
+        cashtag: "$NHNCF"
+        keywords: ["NAVER", "search", "Korea"]
+      
+      - ticker: "035720.KS"
+        name: "Kakao Corporation"
+        cashtag: "$KAKOF"
+        keywords: ["Kakao", "messaging", "Korea"]
+      
+      - ticker: "373220.KS"
+        name: "LG Energy Solution"
+        cashtag: "$LGESY"
+        keywords: ["LG", "battery", "EV"]
+    
+    # Apify actors (will gracefully skip if not found - Exa news will still work)
+    apify_actors:
+      - actor_id: "apify/web-scraper"
+        source_name: "WebScraper"
+        max_items: 20
+      
+      - actor_id: "apify/google-search-scraper"
+        source_name: "GoogleSearch"
+        max_items: 20
+
+# Model settings
+model:
+  walk_forward_steps: 5           # Number of expanding-window validation steps
+  min_train_bars: 15              # Minimum bars required to train a model
+  sentiment_threshold: 0.05       # Threshold for BULLISH/BEARISH direction
+  sr_proximity_threshold: 0.02    # 2% threshold for near support/resistance
+
+# Sentiment scoring
+sentiment:
+  decay_lambda: 0.05              # Exponential time decay factor (per hour)
+  credibility_weight_enabled: true
